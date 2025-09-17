@@ -1,0 +1,45 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Nova — Login</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="card">
+    <img src="assets/logo.png" style="height:48px" alt="logo" />
+    <h2>Sign in to Nova</h2>
+    <p class="small">Use any email/password for demo. Demo user: test@nova.com / 123456</p>
+
+    <form id="loginForm">
+      <div style="margin-top:12px">
+        <label class="small">Email</label>
+        <input id="email" class="input" type="email" required />
+      </div>
+      <div style="margin-top:8px">
+        <label class="small">Password</label>
+        <input id="password" class="input" type="password" required />
+      </div>
+
+      <div class="row">
+        <div class="small">Demo auth (localStorage)</div>
+        <button type="submit" class="btn primary">Sign in</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { login } from './js/auth.js';
+    document.getElementById('loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const pwd = document.getElementById('password').value;
+      const r = login(email,pwd);
+      // redirect to dashboard
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

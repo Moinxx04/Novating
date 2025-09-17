@@ -1,0 +1,108 @@
+/* css/login.css */
+:root {
+    --bg-gradient: linear-gradient(180deg, #0a0a12, #12121a);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-light: #e6eef2;
+    --text-muted: #a0a7b3;
+    --gold: #f0c75e;
+    --accent: #4da6ff;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  }
+  
+  body {
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    color: var(--text-light);
+  }
+  
+  .card {
+    width: 420px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.4s ease;
+  }
+  
+  .card h2 {
+    margin: 0 0 12px 0;
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  .input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s ease, background 0.2s ease;
+  }
+  
+  .input:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+  
+  .small {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+  
+  .btn:hover {
+    background: #338be6;
+    transform: translateY(-2px);
+  }
+  
+  .btn:active {
+    transform: translateY(0);
+  }
+  
+  /* fade-in animation for card */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  

@@ -1,0 +1,50 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nova — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Nova logo" />
+        <div>
+          <div style="font-weight:700">NOVA</div>
+          <div style="font-size:12px;color:var(--muted)">Conversational Hub</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="login.html" class="btn">Sign in</a>
+        <button id="tryBtn" class="btn primary">Try Demo</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <video class="video-background" autoplay muted loop playsinline>
+        <source src="assets/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay">
+        <div class="hero-left">
+          <h1>Nova — a refined space for live conversations</h1>
+          <p>Our platform enables users to generate a hyper-realistic AI clone by recording a short video and voice sample. These avatars can interact in real-time, answer questions, teach, sell, or represent users online.</p>
+          <div style="margin-top:18px">
+            <a href="login.html" class="btn">Get Started</a>
+            <button id="ctaTry" class="btn primary">Open Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Built for internship demo task.</div>
+  </div>
+
+  <script>
+    document.getElementById('tryBtn').addEventListener('click', ()=> window.location.href = 'dashboard.html');
+    document.getElementById('ctaTry').addEventListener('click', ()=> window.location.href = 'dashboard.html');
+  </script>
+</body>
+</html>

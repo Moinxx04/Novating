@@ -1,0 +1,164 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Nova — Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-wrap">
+  <div class="container">
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="assets/logo.png" alt="logo" style="height:44px" />
+        <div>
+          <div style="font-weight:700" id="userName">Guest</div>
+          <div style="font-size:12px;color:var(--muted)">Live Conversation</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+    </header>
+
+    <main style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
+      <section>
+        <div class="video-card">
+          <video id="video" autoplay playsinline muted></video>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <button id="btnCamera" class="icon-btn"><img src="assets/camera.svg" style="width:18px;height:18px"/> Camera</button>
+            <button id="btnMic" class="icon-btn"><img src="assets/mic.svg" style="width:18px;height:18px"/> Mic</button>
+            <button id="btnSnapshot" class="icon-btn"><img src="assets/snapshot.svg" style="width:18px;height:18px"/> Snapshot</button>
+            <button id="btnCaptions" class="icon-btn">Start Captions</button>
+          </div>
+
+          <div class="snapshots" id="snapshots">
+            <!-- snapshots will appear here -->
+          </div>
+          <div class="transcript" id="transcript" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="chat">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <img src="assets/placeholder-avatar.png" style="width:42px;height:42px;border-radius:8px" />
+            <div>
+              <div id="userEmail">guest</div>
+              <div style="font-size:12px;color:var(--muted)">You are in demo mode</div>
+            </div>
+          </div>
+
+          <div class="messages" id="messages"></div>
+
+          <div style="margin-top:8px">
+            <input id="chatInput" placeholder="Write message..." />
+            <div style="margin-top:8px">
+              <button id="sendBtn" class="btn primary">Send</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+  </div>
+
+  <script type="module">
+    import { requireAuth, getUser, logout } from './js/auth.js';
+    import * as cam from './js/camera.js';
+    import { appendMessage } from './js/chat.js';
+
+    // require auth (demo) - if no user redirect to login
+    const user = requireAuth();
+    const userEmailEl = document.getElementById('userEmail');
+    const userNameEl = document.getElementById('userName');
+    const u = getUser();
+    if(u){
+      userEmailEl.textContent = u.email || 'guest';
+      userNameEl.textContent = u.name || u.email || 'Guest';
+    }
+
+    const videoEl = document.getElementById('video');
+    const snapshotsEl = document.getElementById('snapshots');
+    const transcriptEl = document.getElementById('transcript');
+
+    let recognition = null;
+
+    document.getElementById('btnCamera').addEventListener('click', async ()=>{
+      try{
+        await cam.startMedia(videoEl);
+        document.getElementById('btnCamera').textContent = 'Stop Camera';
+      }catch(e){
+        alert('Camera error: '+ e.message);
+      }
+    });
+
+    document.getElementById('btnSnapshot').addEventListener('click', ()=>{
+      const data = cam.takeSnapshot(videoEl);
+      if(!data) return alert('No video stream');
+      const img = document.createElement('img');
+      img.src = data;
+      snapshotsEl.appendChild(img);
+    });
+
+    document.getElementById('btnMic').addEventListener('click', ()=>{
+      const on = cam.toggleAudio(true);
+      if(on === false){
+        alert('Start camera to enable mic.');
+        return;
+      }
+      // toggled to true
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      logout();
+      window.location.href = 'login.html';
+    });
+
+    // simple chat
+    const messages = document.getElementById('messages');
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const txt = document.getElementById('chatInput').value.trim();
+      if(!txt) return;
+      appendMessage(messages, 'You', txt);
+      document.getElementById('chatInput').value = '';
+      // fake reply
+      setTimeout(()=> appendMessage(messages, 'Nova', 'Thanks for your message — this is a demo reply.'), 800);
+    });
+
+    // Speech recognition for captions
+    document.getElementById('btnCaptions').addEventListener('click', ()=>{
+      if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){
+        alert('Speech Recognition not supported in this browser.');
+        return;
+      }
+      if(recognition){
+        recognition.stop();
+        recognition = null;
+        document.getElementById('btnCaptions').textContent = 'Start Captions';
+        return;
+      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SR();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+      transcriptEl.textContent = '';
+      recognition.onresult = (ev)=>{
+        let interim='', finalText='';
+        for(let i=ev.resultIndex;i<ev.results.length;++i){
+          const r = ev.results[i];
+          if(r.isFinal) finalText += r[0].transcript + '\n';
+          else interim += r[0].transcript;
+        }
+        transcriptEl.textContent = finalText + '\n' + interim;
+      };
+      recognition.start();
+      document.getElementById('btnCaptions').textContent = 'Stop Captions';
+    });
+
+  </script>
+</body>
+</html>
